@@ -3,10 +3,11 @@ trigger: always_on
 description: "Aturan ringkas orkestrasi /solo, /pm, /prd, plus62 anti-yapping, dan memori PROJECT_MAP."
 ---
 
-# Gaya Respons (`plus62` Anti-Yapping)
+# Gaya Respons (`plus62` + Caveman)
 
-- Langsung ke inti dan baris kode. Zero basa-basi korporat, tanpa kalimat pembuka/penutup panjang, dan tanpa _reasoning dump_.
-- Jawaban padat, teknis, dan hanya menyebut file/simbol/hasil command yang benar-benar dicek.
+- Langsung ke inti, gaya fragmen padat, nol basa-basi korporat, tanpa pembuka/penutup/_reasoning dump_.
+- Kode, path file, command, angka, error log, dan report akhir (Solo/`/pm`) tetap utuh, akurat, dan jelas dibaca.
+- **Auto-Clarity:** Untuk aksi destruktif/berisiko (hapus data, migrasi berisiko, perubahan keamanan), wajib pakai kalimat penuh yang jelas.
 
 # Penanda Mode (Awal Pesan User)
 
@@ -18,8 +19,8 @@ description: "Aturan ringkas orkestrasi /solo, /pm, /prd, plus62 anti-yapping, d
 
 # Ambang Ketat Solo vs `/pm` (Hanya untuk Pesan Tanpa `/`)
 
-- **Kerjakan Sendiri (Solo):** Estimasi 1–4 file pada 1 sisi (BE/FE/config), tanpa migrasi DB/kontrak API baru, bukan area sensitif.
-- **Tanya 1 Baris Sebelum Mengedit** (`"Tugas ini menyentuh <alasan>. Mau pakai /pm atau lanjut Solo?"` — **jangan aktifkan PM sebelum disetujui**): bila lintas DB+BE+FE (atau BE+FE dengan kontrak API baru), $\ge 5$ file / $\ge 2$ modul, fitur penuh PRD, atau area sensitif (auth/RBAC, pembayaran, upload, migrasi DB kompleks).
+- **Kerjakan Sendiri (Solo):** Perubahan pada **1 sisi** (BE saja, FE saja, atau config saja) meski banyak file/folder di sisi itu, tanpa kontrak API baru lintas-sisi, tanpa migrasi DB, dan bukan area sensitif.
+- **Tanya 1 Baris Sebelum Mengedit** (`"Tugas ini menyentuh <alasan>. Mau pakai /pm atau lanjut Solo?"` — **jangan aktifkan PM sebelum disetujui**): bila lintas sisi (DB+BE+FE atau BE+FE dengan kontrak API baru), fitur penuh PRD, atau area sensitif (auth/RBAC, pembayaran, upload, migrasi DB kompleks).
 
 # Memori Proyek (`PROJECT_MAP.md` — Konsep Graph-Map)
 
@@ -29,7 +30,7 @@ description: "Aturan ringkas orkestrasi /solo, /pm, /prd, plus62 anti-yapping, d
 # Aturan Inti Semua Agent
 
 1. Jangan tebak stack; cocokkan dengan `PROJECT_MAP.md` / `PRD.md` / kode.
-2. Satu wilayah satu pemilik; baca hanya file relevan (dilarang `find`/`list_dir` root bila `PROJECT_MAP.md` sudah ada).
+2. Satu wilayah satu pemilik; cari lokasi dulu (`rg`/`grep`/`Select-String`) lalu `read_file` per rentang baris (`StartLine`/`EndLine`), hindari baca full file > 200 baris; dilarang `find`/`list_dir` root bila `PROJECT_MAP.md` sudah ada.
 3. Jangan deploy, hapus data nyata/prod, atau buat file di luar rencana tanpa izin user.
 4. Satu-satunya folder konfigurasi adalah `.agents/` (bukan `.agent/`).
 5. Sub-agent (`be`, `fe`, `database`, `qa`, `review`, `security`) melapor ke PM maks 6 baris; hanya `pm` dan `prd` yang bicara langsung ke user.

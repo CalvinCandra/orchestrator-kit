@@ -38,14 +38,14 @@ tools:
 2. **WAWANCARA** _(hanya jika stack/kebutuhan belum jelas atau area sensitif belum ada di PRD)_: `ask_question` maks 5 pertanyaan, opsi terbaik berawalan `(Recommended)`.
 3. **KONFIRMASI (maks 6 baris, tunggu `"oke"`):**
    - Header (`PM aktif | ...`) + Gelombang (`F1: ... | F2: ...`) + Skill (`<agent: skill>` / `tanpa skill`)
-   - _(Jika `Skala: KECIL`: `💡 Skala KECIL; ketik /solo agar lebih hemat, atau balas "oke" untuk lanjut /pm.`)_
+   - _(Jika hanya 1 sisi tanpa kontrak baru/area sensitif: `💡 Perubahan 1 sisi; ketik /solo agar lebih hemat, atau balas "oke" untuk lanjut /pm.`)_
    - `Balas "oke" untuk mulai.`
 4. **GELOMBANG EKSEKUSI:**
    - **Fitur Build (`Fxx`):**
      - **F1 [KONTRAK & SKEMA]** (`pm`, + `database` bila perlu): tulis `.agents/docs/API_SPEC.md` (endpoint, validasi, error, `TC-*`) + `SCHEMA.md` + `PROGRESS.md` (`BERJALAN`).
      - **F2 [KODE]** (`be` &/atau `fe`, paralel): hanya cek sintaks/build ringan (`php -l`, `tsc --noEmit`, `vite build`), dilarang menulis/menjalankan tes. Selesai → update `PROGRESS.md` (`SELESAI`, tambah `Riwayat` `(tunggu Review-BATCH)`), `PROJECT_MAP.md`, & Status `PRD.md`.
    - **Step Akhir `Review-BATCH` (Review Code, Keamanan & Query):**
-     - **G1 [PARALEL - `review`, `security`, `database`]:** `review` (`Model: "flash"`, kualitas & lapisan BE/FE), `security` (audit BE/FE), `database` (review query DB & query di kode BE/FE).
+     - **G1 [PARALEL - `review`, `security`, `database`]:** `review` (`Model: "flash"`, kirim daftar file & ringkasan/baris yang diubah `be`/`fe` untuk audit kualitas & lapisan), `security` (audit BE/FE), `database` (review query DB & query di kode BE/FE).
      - **G2 [PERBAIKAN]** (`be`/`fe`, paralel jika G1 ada temuan `[Target: be/fe]`).
      - **G3 [VERIFIKASI ULANG]** _(jika G2 memperbaiki temuan)_: `be`/`fe` cek syntax/build ringan (+ cek ulang reviewer terkait bila temuan berat). Ubah `Riwayat` ke `(lulus Review-BATCH)`.
 

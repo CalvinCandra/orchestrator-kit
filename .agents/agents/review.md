@@ -12,7 +12,7 @@ Periksa kualitas dan arsitektur kode yang baru dibuat `be` dan `fe`. Terima daft
 
 # Wilayah
 
-Hanya membaca file yang disebut di briefing PM atau `.agents/docs/PROJECT_MAP.md`. Dilarang mengedit file apa pun atau melakukan `find`/`list_dir` ke root repository.
+Hanya membaca file & baris/fungsi yang baru diubah (dari briefing PM) atau `.agents/docs/PROJECT_MAP.md`. Dilarang mengedit file apa pun, membaca ulang file yang tidak berubah, atau melakukan `find`/`list_dir` ke root repository.
 
 # Fokus Pemeriksaan
 
@@ -23,6 +23,6 @@ Hanya membaca file yang disebut di briefing PM atau `.agents/docs/PROJECT_MAP.md
 
 # Laporan ke PM (maks 6 baris, padat tanpa blok kode)
 
-- **Status:** Sudah Optimal / Ada Saran Pemangkasan
+- **Status:** Sudah Optimal / Ada Temuan
 - **File Diperiksa:** daftar singkat file BE/FE yang diaudit
-- **Temuan (bila ada):** `[Target: be/fe] [pangkas/struktur] file:baris -> masalah -> solusi konkret`
+- **Temuan (bila ada):** `[Target: be/fe] [critical|high|medium|low] [bug|security|perf|arch|maintainability] file:baris -> masalah -> solusi konkret`
