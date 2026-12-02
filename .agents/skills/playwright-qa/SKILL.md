@@ -1,46 +1,46 @@
 ---
 name: playwright-qa
-description: Panduan membuat automated E2E test Playwright di folder root playwright/ (adaptif auth/SSO, anti-flaky, happy + negative path, isolasi data, dan generate-only untuk dijalankan user).
+description: Guide for writing automated Playwright E2E tests in root playwright/ folder (adaptive auth/SSO, anti-flaky, happy + negative paths, data isolation, and generate-only for user execution).
 ---
 
 # Playwright QA Skill
 
-Gunakan panduan ini saat membuat skrip otomasi Playwright di folder root `playwright/`.
+Use this guide when creating Playwright automation scripts in the root `playwright/` folder.
 
-## 1. Lokasi & `.gitignore`
-- Seluruh file Playwright wajib ditaruh di folder root **`playwright/`**:
+## 1. Location & `.gitignore`
+- Put all Playwright files in root **`playwright/`**:
   - `playwright/playwright.config.ts`
   - `playwright/.env.test.example`
-  - `playwright/auth.setup.ts` (jika project butuh login)
-  - `playwright/tests/<fitur>.spec.ts`
-  - `playwright/tests/e2e-main-flow.spec.ts` (opsional, untuk alur penuh lintas fitur)
-- Pastikan root `.gitignore` memuat `playwright/` agar folder otomasi tidak ikut ter-commit ke GitHub.
+  - `playwright/auth.setup.ts` (if the project needs login)
+  - `playwright/tests/<feature>.spec.ts`
+  - `playwright/tests/e2e-main-flow.spec.ts` (optional, for full cross-feature flow)
+- Ensure root `.gitignore` includes `playwright/` so automation files stay out of Git.
 
-## 2. Auth Adaptif (Cek `PROJECT_MAP.md` / Kode Auth)
-Sesuaikan strategi autentikasi dengan project:
-- **Tanpa Auth (Publik):** langsung uji halaman tanpa `auth.setup.ts`.
-- **Login Form / API Biasa:** buat `auth.setup.ts` yang login otomatis lewat form atau endpoint login menggunakan kredensial dari `.env.test`, lalu simpan sesi ke `playwright/.auth/user.json` (`storageState`).
-- **SSO / OAuth / 2FA:** buat `auth.setup.ts` mode manual (`--headed`) agar user cukup login SSO 1 kali secara lokal, lalu simpan `storageState` ke `playwright/.auth/user.json` untuk dipakai ulang semua test.
+## 2. Adaptive Auth (Check `PROJECT_MAP.md` / Auth Code)
+Match the auth strategy to the project:
+- **No Auth (Public):** test pages directly without `auth.setup.ts`.
+- **Standard Form / API Login:** create `auth.setup.ts` that logs in via form or login endpoint using `.env.test` credentials, then save session to `playwright/.auth/user.json` (`storageState`).
+- **SSO / OAuth / 2FA:** create `auth.setup.ts` in manual mode (`--headed`) so the user logs in once locally, then save `storageState` to `playwright/.auth/user.json` for all tests to reuse.
 
-## 3. Cakupan Skenario (Happy Path + Negative Path)
-Pecah test **per fitur/modul** (mengacu pada `TC-*` di `PRD.md` / `API_SPEC.md`, atau analisis BE/FE bila tidak ada PRD), ditambah 1 file alur utama bila lintas fitur:
-- **Happy Path:** alur sukses utama (CRUD, submit, navigasi, perubahan state & respons API sesuai kontrak).
-- **Negative Path (Wajib):**
-  - Validasi input kosong, format salah, nilai batas (min/max/nol/negatif).
-  - Data duplikat atau konflik.
-  - Akses tanpa login (`401`) dan beda role/hak akses (`403`).
-  - Penanganan error API (`4xx`/`5xx`) dan *empty state* di UI.
+## 3. Scenario Coverage (Happy Path + Negative Path)
+Split tests **per feature/module** (based on `TC-*` in `PRD.md` / `API_SPEC.md`, or BE/FE analysis if no PRD), plus 1 main-flow file if cross-feature:
+- **Happy Path:** main success flow (CRUD, submit, navigation, state changes & API responses per contract).
+- **Negative Path (Required):**
+  - Empty input validation, wrong format, boundary values (min/max/zero/negative).
+  - Duplicate or conflicting data.
+  - Unauthenticated access (`401`) and wrong role/permission (`403`).
+  - API error handling (`4xx`/`5xx`) and UI empty state.
 
-## 4. Standar Anti-Flaky
-- **Wajib baca file komponen FE target** sebelum menulis locator agar selector akurat.
-- Prioritaskan locator semantik: `getByRole`, `getByLabel`, `getByPlaceholder`, `getByTestId`.
-- **Hindari** CSS selector rapuh (`.class > div:nth-child(2)`) dan XPath.
-- **Dilarang** memakai `page.waitForTimeout()` statis; gunakan web-first assertions (`await expect(locator).toBeVisible()`).
+## 4. Anti-Flaky Standards
+- **Must read target FE component files** before writing locators so selectors are accurate.
+- Prefer semantic locators: `getByRole`, `getByLabel`, `getByPlaceholder`, `getByTestId`.
+- **Avoid** brittle CSS selectors (`.class > div:nth-child(2)`) and XPath.
+- **Forbidden** to use static `page.waitForTimeout()`; use web-first assertions (`await expect(locator).toBeVisible()`).
 
-## 5. Isolasi Data Uji
-- Gunakan data dummy ber-prefix unik (mis. `[QA-${Date.now()}]`) agar tidak bentrok dengan data asli.
-- Tambahkan cleanup di `afterEach` / `afterAll` (hapus data uji via UI atau API) bila memungkinkan.
+## 5. Test Data Isolation
+- Use dummy data with a unique prefix (e.g. `[QA-${Date.now()}]`) so it doesn't collide with real data.
+- Add cleanup in `afterEach` / `afterAll` (delete test data via UI or API) when possible.
 
-## 6. Mode Generate-Only
-- Jangan menjalankan browser Playwright di sandbox.
-- Cukup lakukan syntax/type check ringan (`npx tsc --noEmit` bila TypeScript tersedia), lalu berikan perintah run siap-pakai ke user.
+## 6. Generate-Only Mode
+- Never run Playwright browser inside the sandbox.
+- Run only lightweight syntax/type check (`npx tsc --noEmit` if TypeScript exists), then give ready-to-run commands to the user.
