@@ -1,89 +1,95 @@
 # Orchestrator Kit
 
-Kumpulan agent AI paralel (`prd`, `pm`, `be`, `fe`, `database`, `qa`, `review`, `security`) beserta kumpulan skill pilihan (`ponytail`, `frontend-design`, `humanizer`, `security-audit`) untuk **Google Antigravity**. Tidak terikat bahasa/framework: Laravel, NestJS, Express, React, Vue, Python, Go, dan lainnya dideteksi langsung dari project atau dirancang lewat `/prd`.
+A set of parallel AI agents (`prd`, `pm`, `be`, `fe`, `database`, `qa`, `review`, `security`) and curated skills (`ponytail`, `frontend-design`, `humanizer`, `playwright-qa`, `security-audit`) for **Google Antigravity**. Stack-agnostic: Laravel, NestJS, Express, React, Vue, Python, Go, and more are detected directly from your project or designed via `/prd`.
 
-## Instalasi 1 Baris (via `npx`)
+## 1-Line Install (via `npx`)
 
-Buka terminal di dalam folder project tujuanmu (boleh **folder baru yang masih kosong** maupun **project yang sudah berjalan**), lalu jalankan:
+Open a terminal inside your target project folder (either an **empty folder** or an **existing project**), then run:
 
 ```bash
 npx github:CalvinCandra/orchestrator-kit
 ```
 
-_(Atau jika sudah dipublish ke npm / di-`npm link` secara lokal, cukup jalankan `npx orchestrator-kit`)_.
+_(Or if published to npm / linked locally with `npm link`, simply run `npx orchestrator-kit`)_.
 
-### Bagaimana Cara Kerjanya?
+### How It Works
 
-1. `npx` mengunduh paket dari GitHub ke folder cache sementara npm (tidak mengotori folder projectmu dengan `package.json`, `bin/`, atau `README.md` root).
-2. Script installer (`bin/install.mjs`) otomatis berjalan dan **hanya menyalin folder `.agents/`** (`agents/`, `rules/`, `skills/`, dan `docs/`) ke folder project tempat terminalmu berada.
-3. **Aman untuk Update**: Jika dijalankan ulang pada project yang sudah memiliki `.agents/docs/PRD.md`, `API_SPEC.md`, `SCHEMA.md`, atau `PROGRESS.md`, installer hanya akan memperbarui `agents/`, `rules/`, dan `skills/` **tanpa menimpa dokumen kerja di `.agents/docs/`**.
-
----
-
-## Cara Pakai di Chat Antigravity
-
-| Kamu tulis di chat  | Yang terjadi                                                                                                                                                                           |
-| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/prd <ide>`        | Agent `prd` memeriksa kondisi project (kosong/sudah ada), mewawancarai kamu sampai tuntas, lalu menulis `.agents/docs/PRD.md`.                                                         |
-| `/pm <fitur/tugas>` | Agent `pm` mendeteksi stack, memilih sub-agent & skill, meminta konfirmasi `"oke"`, lalu menjalankan sub-agent dalam **gelombang paralel** (`database`, `be`, `fe`, `review`, `security`). |
-| `/qa <target>`      | Agent `qa` membuat automation test Playwright (happy + negative path) di folder root `playwright/` (otomatis di-`.gitignore`) untuk kamu jalankan sendiri. |
-| `/solo <tugas>`     | Antigravity mengerjakan langsung sendiri tanpa PM dan tanpa sub-agent lain (cocok untuk tugas kecil/cepat; tetap bisa update `PROJECT_MAP.md` & `PROGRESS.md`). |
+1. `npx` downloads the package from GitHub into npm's temporary cache (keeping your project root clean without `package.json`, `bin/`, or root `README.md`).
+2. The installer script (`bin/install.mjs`) runs automatically and **copies only the `.agents/` folder** (`agents/`, `rules/`, `skills/`, and `docs/`) into your current working directory.
+3. **Safe to Update:** When re-run on a project that already has `.agents/docs/PRD.md`, `API_SPEC.md`, `SCHEMA.md`, or `PROGRESS.md`, the installer updates `agents/`, `rules/`, and `skills/` **without overwriting your working docs in `.agents/docs/`**.
 
 ---
 
-## Struktur `.agents/` yang Terpasang
+## How to Use in Antigravity Chat
+
+| What you type in chat | What happens                                                                                                                                                                            |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/prd <idea>`         | `prd` agent checks project state (empty/existing), interviews you until everything is clear, and writes `.agents/docs/PRD.md`.                                                          |
+| `/pm <feature/task>`  | `pm` agent detects stack, selects sub-agents & skills, asks for `"ok"`/`"oke"` confirmation, then runs sub-agents in **parallel waves** (`database`, `be`, `fe`, `review`, `security`). |
+| `/qa <target>`        | `qa` agent generates Playwright E2E tests (happy + negative paths) in root `playwright/` (auto-added to `.gitignore`) for you to run locally.                                           |
+| `/solo <task>`        | Antigravity handles the task directly with 1 agent and no PM/sub-agents (ideal for small/fast tasks; can still update `PROJECT_MAP.md` & `PROGRESS.md`).                                |
+
+> **Response Style:** Default output uses **Simple English (CEFR A2/B1)** to save tokens. Type `translate`, `artiin`, `indoin`, or `id` anytime to translate the last reply into Indonesian.
+
+---
+
+## Installed `.agents/` Structure
 
 ```text
 .agents/
 ├── agents/
-│   ├── prd.md            # Menulis PRD.md (F00, F01, F02, ...) & membantu memilih tech stack
-│   ├── pm.md             # Mengatur gelombang paralel sub-agent, kontrak API, & PROGRESS.md
-│   ├── be.md             # REST API, logika bisnis, struktur berlapis, & query berparameter
-│   ├── fe.md             # Halaman, komponen modular, state, & integrasi API
-│   ├── database.md       # Skema, strategi indeks, EXPLAIN query plan, & audit performa
-│   ├── qa.md             # Membuat automation E2E Playwright (happy + negative path) via /qa di folder playwright/
-│   ├── review.md         # Code quality reviewer (file panjang, duplikasi, arsitektur BE/FE)
-│   └── security.md       # Audit keamanan BE sampai FE + rekomendasi perbaikan konkret
+│   ├── prd.md            # Writes PRD.md (F00, F01, F02, ...) & helps pick tech stack
+│   ├── pm.md             # Orchestrates parallel sub-agent waves, API contracts, & PROGRESS.md
+│   ├── be.md             # REST APIs, business logic, layered structure, & parameterized queries
+│   ├── fe.md             # Pages, modular components, state, & API integration
+│   ├── database.md       # Schemas, index strategy, EXPLAIN query plans, & performance audits
+│   ├── qa.md             # Generates Playwright E2E tests (happy + negative paths) in playwright/ via /qa
+│   ├── review.md         # Code quality reviewer (oversized files, duplication, BE/FE layers)
+│   └── security.md       # BE-to-FE security audit + concrete fix recommendations
 ├── rules/
-│   └── agent.md          # Aturan ringkas orkestrasi, plus62 anti-yapping, & Graph-Map
+│   └── agent.md          # Concise orchestration rules, Simple English + auto-translate, & Graph-Map
 ├── skills/
-│   ├── ponytail/         # Pragmatic senior dev (YAGNI, reuse, native-first, kode ringkas)
-│   ├── frontend-design/  # Anti AI-slop, desain visual berkarakter, & hierarki tipografi
-│   ├── humanizer/        # Menghilangkan kalimat kaku/robotik khas AI pada teks UI & dokumen
-│   ├── playwright-qa/    # Standar E2E Playwright (adaptif auth/SSO, anti-flaky, isolasi data)
-│   └── security-audit/   # Metodologi audit keamanan berbasis bukti (Source -> Validation -> Sink)
+│   ├── pm/               # Slash-command skill for /pm
+│   ├── prd/              # Slash-command skill for /prd
+│   ├── qa/               # Slash-command skill for /qa
+│   ├── solo/             # Slash-command skill for /solo
+│   ├── ponytail/         # Pragmatic senior dev (YAGNI, reuse, native-first, concise code)
+│   ├── frontend-design/  # Anti AI-slop, intentional visual design, & typography hierarchy
+│   ├── humanizer/        # Removes robotic AI phrasing in UI copy & docs
+│   ├── playwright-qa/    # Playwright E2E standards (adaptive auth/SSO, anti-flaky, data isolation)
+│   └── security-audit/   # Evidence-based security audit methodology (Source -> Validation -> Sink)
 └── docs/
-    └── README.md         # Tempat menyimpan PRD.md, PROJECT_MAP.md, API_SPEC.md, SCHEMA.md, & PROGRESS.md
+    └── README.md         # Stores PRD.md, PROJECT_MAP.md, API_SPEC.md, SCHEMA.md, & PROGRESS.md
 ```
 
 ---
 
-## Gelombang Eksekusi Paralel pada `/pm` (Build-First + `Review-BATCH`)
+## Parallel Execution Waves in `/pm` (Build-First + `Review-BATCH`)
 
-1. **KONFIRMASI**: PM menampilkan header, rencana gelombang, dan rekomendasi skill -> berhenti menunggu `"oke"` darimu.
-2. **FASE 1 [Kontrak & Skema]**: PM menyusun `.agents/docs/API_SPEC.md` (beserta `TC-*`), bersama `database` yang merancang `.agents/docs/SCHEMA.md` bila ada tabel/query kompleks.
-3. **FASE 2 [Gelombang Kode — Paralel]**: Sub-agent `be` dan `fe` berjalan bersamaan di wilayah foldernya masing-masing (cek syntax/build ringan).
-4. **STEP AKHIR `Review-BATCH` [Review & Audit — Paralel]**: `review` (kualitas & lapisan kode BE/FE), `security` (audit keamanan BE/FE), dan `database` (review query DB & query di BE/FE) berjalan bersamaan.
-5. **PERBAIKAN & VERIFIKASI ULANG (Opsional)**: Hanya berjalan bila `Review-BATCH` menemukan masalah kualitas, celah keamanan, atau query lambat (`[Target: be/fe]`).
-6. **OTOMASI E2E (`/qa`)**: Kapan pun siap, ketik `/qa <fitur/target>` untuk membuat skrip Playwright (happy + negative path) di `playwright/` (di-`.gitignore`) agar bisa kamu jalankan sendiri.
+1. **CONFIRMATION:** PM prints the header, wave plan, and skill recommendations -> waits for your `"ok"` / `"oke"`.
+2. **PHASE 1 [Contract & Schema]:** PM writes `.agents/docs/API_SPEC.md` (with `TC-*`), alongside `database` designing `.agents/docs/SCHEMA.md` when complex tables/queries exist.
+3. **PHASE 2 [Code Wave — Parallel]:** `be` and `fe` sub-agents run in parallel within their own folders (lightweight syntax/build checks only).
+4. **FINAL STEP `Review-BATCH` [Review & Audit — Parallel]:** `review` (BE/FE code quality & layers), `security` (BE/FE security audit), and `database` (DB & BE/FE query review) run together.
+5. **FIXES & RE-VERIFY (Optional):** Runs only if `Review-BATCH` finds quality, security, or slow-query issues (`[Target: be/fe]`).
+6. **E2E AUTOMATION (`/qa`):** Whenever ready, type `/qa <feature/target>` to generate Playwright scripts (happy + negative paths) in `playwright/` (gitignored) for local execution.
 
 ---
 
-## Lisensi & Atribusi (Gratis — Dilarang Diperjualbelikan)
+## License & Attribution (Free — Strictly Non-Commercial)
 
 Copyright (c) 2026 **Calvin Candra**.
 
-**Orchestrator Kit** dilisensikan di bawah **[CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International)](./LICENSE)**:
+**Orchestrator Kit** is licensed under **[CC BY-NC 4.0 (Creative Commons Attribution-NonCommercial 4.0 International)](./LICENSE)**:
 
-- ✅ **Gratis dipakai & dimodifikasi** untuk keperluan belajar, pribadi, maupun membantu pengerjaan proyek Anda.
-- ✅ **Wajib mencantumkan atribusi** nama pembuat asli (**Calvin Candra**).
-- ❌ **DILARANG KERAS diperjualbelikan** (dilarang menjual ulang kit ini, membungkusnya menjadi produk/template berbayar, atau memonetisasinya secara komersial).
+- **Free to use & adapt** for learning, personal projects, or building software.
+- **Attribution required** to the original author (**Calvin Candra**).
+- **Strictly non-commercial** (you may not sell, repackage as a paid product/template, or monetize this kit directly).
 
-### Atribusi Skill Pihak Ketiga (`.agents/skills/`)
+### Third-Party Skill Attributions (`.agents/skills/`)
 
-Kit ini bundel dengan 4 skill komunitas open-source yang hak cipta dan lisensinya dimiliki oleh masing-masing pembuat aslinya (detail lengkap di [LICENSE](./LICENSE)):
+This kit bundles 4 open-source community skills whose copyrights and licenses belong to their original authors (full details in [LICENSE](./LICENSE)):
 
-- [`ponytail`](https://github.com/DietrichGebert/ponytail) oleh Dietrich Gebert (MIT)
-- [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) oleh Anthropic (`anthropics/skills`)
-- [`humanizer`](https://github.com/blader/humanizer) oleh blader (MIT)
-- [`security-audit`](https://github.com/zrack/security-audit-skill) oleh zrack (MIT)
+- [`ponytail`](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert (MIT)
+- [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) by Anthropic (`anthropics/skills`)
+- [`humanizer`](https://github.com/blader/humanizer) by blader (MIT)
+- [`security-audit`](https://github.com/zrack/security-audit-skill) by zrack (MIT)

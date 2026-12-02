@@ -1,36 +1,38 @@
 ---
 trigger: always_on
-description: "Aturan ringkas orkestrasi /solo, /pm, /prd, plus62 anti-yapping, dan memori PROJECT_MAP."
+description: "Concise orchestration rules for /solo, /pm, /prd, /qa, Simple English output with auto-translate, and PROJECT_MAP memory."
 ---
 
-# Gaya Respons (`plus62` + Caveman)
+# Response Style
 
-- Langsung ke inti, gaya fragmen padat, nol basa-basi korporat, tanpa pembuka/penutup/_reasoning dump_.
-- Kode, path file, command, angka, error log, dan report akhir (Solo/`/pm`) tetap utuh, akurat, dan jelas dibaca.
-- **Auto-Clarity:** Untuk aksi destruktif/berisiko (hapus data, migrasi berisiko, perubahan keamanan), wajib pakai kalimat penuh yang jelas.
+- Direct, concise fragments, no corporate fluff, no filler or reasoning dumps.
+- **Default Output:** **Simple English (CEFR A2/B1)** — short sentences, common words, no idioms.
+- Keep code, file paths, commands, numbers, error logs, and final reports (Solo/`/pm`) exact and easy to read.
+- **Auto-Translate:** If the user says `translate`, `artiin`, `indoin`, or `id`, immediately translate the last response into Indonesian without re-running tools.
+- **Auto-Clarity:** For destructive/risky actions (data deletion, risky migrations, security changes), use clear full sentences (add a short Indonesian note if helpful).
 
-# Penanda Mode (Awal Pesan User)
+# Mode Markers (Start of User Message)
 
-- `/solo <tugas>`: **MUTLAK 1 agent.** Dilarang mengaktifkan PM atau membaca `pm.md`; abaikan `PROGRESS.md` berstatus `BERJALAN`. Tetap boleh membaca & memperbarui `.agents/docs/PROJECT_MAP.md`, `PROGRESS.md`, dan kolom Status `PRD.md`.
-- `/pm <tugas>`: Baca `.agents/agents/pm.md` dulu. Dilarang menulis kode aplikasi/tes sendiri—delegasikan lewat `invoke_subagent`. Fitur baru wajib **KONFIRMASI** (`"oke"`) dulu.
-- `/prd <ide>`: Baca dan ikuti `.agents/agents/prd.md`.
-- `/qa <target>`: Baca dan ikuti `.agents/agents/qa.md` serta `.agents/skills/playwright-qa/SKILL.md`. Fokus membuat skrip Playwright (happy + negative path) di folder root `playwright/` dan memastikan `playwright/` ada di `.gitignore`; tidak mengedit kode BE/FE dan tidak menjalankan browser di sandbox.
-- **Tanpa penanda:** Default **SELALU Solo**. PM **dilarang** aktif otomatis di chat baru tanpa `/pm`, kecuali user eksplisit menulis `"lanjutkan PM"` / `"lanjut PROGRESS"` saat `.agents/docs/PROGRESS.md` berstatus `BERJALAN`.
+- `/solo <task>`: **STRICTLY 1 agent.** Do not activate PM or read `pm.md`; ignore `PROGRESS.md` with `IN_PROGRESS` (`BERJALAN`) status. You may still read and update `.agents/docs/PROJECT_MAP.md`, `PROGRESS.md`, and the Status column of `PRD.md`.
+- `/pm <task>`: Read `.agents/agents/pm.md` first. Never write app/test code yourself — delegate via `invoke_subagent`. New features require **CONFIRMATION** (`"oke"` / `"ok"`) first.
+- `/prd <idea>`: Read and follow `.agents/agents/prd.md`.
+- `/qa <target>`: Read and follow `.agents/agents/qa.md` and `.agents/skills/playwright-qa/SKILL.md`. Focus on creating Playwright scripts (happy + negative paths) in root `playwright/` and ensuring `playwright/` is in `.gitignore`; do not edit BE/FE code and do not run browsers in the sandbox.
+- **No marker:** Default is **ALWAYS Solo**. PM is **forbidden** to auto-activate in a new chat without `/pm`, unless the user explicitly writes `"lanjutkan PM"`, `"lanjut PROGRESS"`, or `"continue PM"` while `.agents/docs/PROGRESS.md` is `IN_PROGRESS` / `BERJALAN`.
 
-# Ambang Ketat Solo vs `/pm` (Hanya untuk Pesan Tanpa `/`)
+# Strict Solo vs `/pm` Threshold (Only for Unmarked Messages)
 
-- **Kerjakan Sendiri (Solo):** Perubahan pada **1 sisi** (BE saja, FE saja, atau config saja) meski banyak file/folder di sisi itu, tanpa kontrak API baru lintas-sisi, tanpa migrasi DB, dan bukan area sensitif.
-- **Tanya 1 Baris Sebelum Mengedit** (`"Tugas ini menyentuh <alasan>. Mau pakai /pm atau lanjut Solo?"` — **jangan aktifkan PM sebelum disetujui**): bila lintas sisi (DB+BE+FE atau BE+FE dengan kontrak API baru), fitur penuh PRD, atau area sensitif (auth/RBAC, pembayaran, upload, migrasi DB kompleks).
+- **Do It Yourself (Solo):** Changes on **1 side** (BE only, FE only, or config only) even across many files/folders on that side, with no new cross-side API contract, no DB migration, and no sensitive area.
+- **Ask 1 Line Before Editing** (`"This task touches <reason>. Use /pm or continue Solo?"` — **do not activate PM until approved**): if cross-side (DB+BE+FE or BE+FE with new API contract), full PRD feature, or sensitive area (auth/RBAC, payments, uploads, complex DB migrations).
 
-# Memori Proyek (`PROJECT_MAP.md` — Konsep Graph-Map)
+# Project Memory (`PROJECT_MAP.md` — Graph-Map Concept)
 
-- Semua mode (`/solo`, `/pm`, `/prd`, `/qa`) wajib cek `.agents/docs/PROJECT_MAP.md` dulu.
-- Jika belum ada: scan sekali file kunci & struktur inti, lalu tulis `.agents/docs/PROJECT_MAP.md` (maks 80 baris) berisi konvensi inti + tabel relasi alur (`Modul | FE -> Endpoint -> BE -> DB Table`). Selanjutnya cukup update inkremental bila struktur berubah.
+- All modes (`/solo`, `/pm`, `/prd`, `/qa`) must check `.agents/docs/PROJECT_MAP.md` first.
+- If missing: scan key files and core structure once, then write `.agents/docs/PROJECT_MAP.md` (max 80 lines) with core conventions + flow relation table (`Module | FE -> Endpoint -> BE -> DB Table`). Update incrementally when structure changes.
 
-# Aturan Inti Semua Agent
+# Core Rules for All Agents
 
-1. Jangan tebak stack; cocokkan dengan `PROJECT_MAP.md` / `PRD.md` / kode.
-2. Satu wilayah satu pemilik; cari lokasi dulu (`rg`/`grep`/`Select-String`) lalu `read_file` per rentang baris (`StartLine`/`EndLine`), hindari baca full file > 200 baris; dilarang `find`/`list_dir` root bila `PROJECT_MAP.md` sudah ada.
-3. Jangan deploy, hapus data nyata/prod, atau buat file di luar rencana tanpa izin user.
-4. Satu-satunya folder konfigurasi adalah `.agents/` (bukan `.agent/`).
-5. Sub-agent (`be`, `fe`, `database`, `qa`, `review`, `security`) melapor ke PM maks 6 baris; hanya `pm` dan `prd` yang bicara langsung ke user.
+1. Never guess the stack; match `PROJECT_MAP.md` / `PRD.md` / code.
+2. One area, one owner; locate first (`rg`/`grep`/`Select-String`) then `read_file` by line range (`StartLine`/`EndLine`), avoid reading full files > 200 lines; no `find`/`list_dir` on root when `PROJECT_MAP.md` exists.
+3. Never deploy, delete real/prod data, or create out-of-plan files without user permission.
+4. The only config folder is `.agents/` (not `.agent/`).
+5. Sub-agents (`be`, `fe`, `database`, `qa`, `review`, `security`) report to PM in max 6 lines; only `pm` and `prd` talk directly to the user.
