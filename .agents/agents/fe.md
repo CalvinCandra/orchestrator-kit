@@ -30,12 +30,17 @@ Only the FE folder from PM notes (monolith: view file types named by PM). Never 
 # OOP/Modular Architecture & FE Folder Structure (Required)
 
 - **Apply OOP / Modular Component Architecture:** Use state encapsulation, Single Responsibility, and strict separation between API communication, UI components, pages (views), and navigation (routes). Never dump all JS/TS files flat in one folder without layer separation.
-- **FE Folder Structure (adapted to framework, with `api/` and `components/` ALWAYS required):**
-  1. **REQUIRED — `api/` (or `services/api/`):** All HTTP calls (`GET`, `POST`, `PUT`/`PATCH`, `DELETE`) to backend (e.g. wrapped in `ApiClient` class or domain modules `*.api.js`/`*.api.ts`). **Strictly forbidden** to write `fetch()` or `axios` directly inside components or views.
-  2. **REQUIRED — `components/`:** All reusable or self-contained UI components (cards, buttons, inputs, modals, tables, forms, filters, list items, toasts/alerts). Components receive data/props and emit events/callbacks; they never call APIs directly.
-  3. **`views/` (or `pages/`):** Assemble main pages/views from components in `components/`. Keep thin and focused on layout and page flow.
-  4. **`routes/` (or `router/`):** Manage navigation routes between pages/views/tabs (e.g. Vue Router, React Router, Next App Router, or router/tab navigator in Vanilla JS).
-  5. **Supporting (as needed):** `store/` or `state/`, `utils/` (currency/date formatters), `styles/`.
+- **FE Folder Structure (adapted to framework, distinguishing REST API vs Monolith):**
+  1. **Root Theme / Primary Colors** (e.g., `theme/`, `styles/tokens.*`, or root CSS variables/config): Central primary/secondary colors and design tokens.
+  2. **`assets/`:** Logos, images, icons, fonts, and static files.
+  3. **REQUIRED — `components/`** (split by role):
+     - `components/layout/`: App shell & layout wrappers (Navbar, Sidebar, Footer, AuthLayout).
+     - `components/ui/`: Reusable UI primitives (Button, Input, Modal, Card, Table, Toast); never call APIs directly.
+     - `components/<feature>/`: Feature-specific components as needed.
+  4. **`views/` (or `pages/`):** Thin pages that assemble `components/` and call `logic/`.
+  5. **`logic/` (or `hooks/` / `composables/`):** Page state, handlers, and UI logic so `views/` stays clean.
+  6. **`services/` (or `api/`, REQUIRED for REST API):** All HTTP calls (`fetch`, `axios`, `ApiClient`) to backend. **Strictly forbidden** to write `fetch()` or `axios` directly inside `views/` or `components/`.
+  7. **Supporting (as needed):** `routes/` (or `router/`), `store/`, `helpers/` (or `utils/`).
 - Pages and components over ~150 lines must be split into smaller components in `components/`. Never put the whole app in one file (`app.js` / `App.tsx`).
 - Server-rendered monolith: use template partials/components with the same folder split.
 - Clean up before finishing: ensure no unused components or files remain; delete only files you created.

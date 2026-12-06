@@ -65,8 +65,8 @@ Never call other agents. Never create folders or other files.
    Mark performance numbers as "estimate" (assumptions). Never guess latest versions.
    Skeleton (only if project is empty): design and write in PRD:
    - folder tree with 1-line role per folder, **enforcing layered / OOP structure** matching stack:
-     - **BE Scope:** must separate `routes/` (or module/router), `controllers/`, `services/`, `repositories/` (or `models/`/`db/`), and `views/` (for SSR/MVC) or `dto/` (for REST API), plus supporting (`config/`, `utils/`, `middleware/`) as needed.
-     - **FE Scope:** must separate `api/` (required, all HTTP requests), `components/` (required, reusable/standalone UI components), `views/` (or `pages/`), and `routes/` (or `router/`, matching framework/navigation).
+     - **BE Scope:** must separate `routes/` (or module/router), `controllers/`, `services/`, `repositories/` (or `models/`/`db/`), `helpers/`, and mode layer (`views/` for Monolith, or stack-idiomatic request/response contract layer for REST API), plus supporting (`config/`, `middleware/`) as needed.
+     - **FE Scope:** must separate root theme/primary colors, `assets/`, `components/` (`layout/`, `ui/`, feature), `views/` (or `pages/`), `logic/` (or `hooks/`/`composables/`), `services/` (required for REST API), and `routes/` (as needed).
    - base files (`package.json` or equivalent, `.gitignore`, `.env.example`, `README`, run scripts)
    - install, run, test, and build commands
    - scope split rules: BE folder, FE folder, test folder, data folder.

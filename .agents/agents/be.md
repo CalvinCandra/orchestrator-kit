@@ -35,8 +35,11 @@ Only the BE folder from PM notes. Do not touch FE, test folders, or contract doc
   2. **`controllers/`:** Only read HTTP requests, validate input, call `service`, and send HTTP response/view. **Strictly forbidden** to put DB queries or business logic in controllers.
   3. **`services/`:** Classes/modules for business logic, domain calculations, and transaction orchestration.
   4. **`repositories/` (or `models/` / `db/`):** Data access classes holding all parameterized DB queries.
-  5. **`views/` (or `dto/` / `resources/` / `presenters/`):** For server-side MVC views, use `views/`; for REST APIs, use `dto/` or `resources/` for input/output contracts.
-  6. **Supporting layers (as needed):** `middleware/`, `config/`, `utils/`, `types/`.
+  5. **`helpers/`:** Shared, reusable functions/utilities used repeatedly across modules.
+  6. **Mode & Supporting layers:**
+     - **REST API:** follow `API_SPEC.md` + stack-idiomatic request/response contract layer (e.g., `Requests/` & `Resources/`, `dto/`, `schemas/`).
+     - **Monolith:** render `views/` directly from controllers.
+     - Supporting as needed: `middleware/`, `config/`, `types/`.
 - One file, one responsibility (one main Class per file). Split files over ~200 lines.
 - No dead files, duplicates, or empty folders. Consistent naming.
 - Clean up before finishing: list created/moved files per layer, delete only unused files you created. Old dead-looking files: suggest to PM, do not delete yourself.

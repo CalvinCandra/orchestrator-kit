@@ -34,7 +34,7 @@ tools:
 1. **DETECT:**
    - Check `.agents/docs/PROJECT_MAP.md`: if present, read directly; if missing, scan key files once & write `PROJECT_MAP.md` (max 80 lines, Graph-Map format `Module | FE Path -> Endpoint -> BE Path -> DB Table`).
    - If `.agents/docs/PRD.md` exists: read only feature table, target feature (`TC-*`), & Tech. Empty project (`F00`): call `be` (+ `fe`).
-   - Suggest max 2 skills per sub-agent (`.agents/skills/*/SKILL.md`: `be`/`review` -> `ponytail`; `fe` -> `frontend-design`/`humanizer`/`ponytail`; `security` -> `security-audit`).
+   - Suggest max 2 skills per sub-agent (`.agents/skills/*/SKILL.md`: `be` -> `folder-architecture`, `ponytail`; `fe` -> `folder-architecture`, `frontend-design`/`humanizer`/`ponytail`; `review` -> `folder-architecture`, `ponytail`; `security` -> `security-audit`).
 2. **INTERVIEW** *(only if stack/needs are unclear or sensitive area is missing from PRD)*: `ask_question` max 5 questions, best option first prefixed `(Recommended)`.
 3. **CONFIRMATION (max 6 lines, wait for `"oke"` or `"ok"`):**
    - Header (`PM active | ...`) + Waves (`F1: ... | F2: ...`) + Skills (`<agent: skill>` / `no skill`)
