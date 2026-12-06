@@ -18,8 +18,8 @@ Only read newly changed files & lines/functions (from PM briefing) or `.agents/d
 
 1. **Oversized Files:** BE files > 200 lines or FE files > 150 lines that need splitting.
 2. **Duplication & Dead Code:** Repeated logic/components that can become reusable helpers/components, unused variables/functions/files, or over-engineering (read `.agents/skills/ponytail/SKILL.md` if referenced by PM).
-3. **BE Layer Architecture:** Clean split of `routes`/`module`, `controllers`, `services`, `repositories`, and `dto`/`views` (no SQL queries in controllers/routes or business logic piling up in controllers).
-4. **FE Layer Architecture:** Clean split of `api/` (all HTTP calls), `components/`, `views/`, and `routes/` (no direct `fetch`/API calls inside components or views).
+3. **BE Layer Architecture:** Clean MVC/OOP split of `routes`/`module`, `controllers`, `services`, `repositories`/`models`, `helpers`, and mode layer (`views` for Monolith, or stack-idiomatic request/response contract layer for REST API). No SQL queries or business logic in controllers/routes.
+4. **FE Layer Architecture:** Clean split of root theme/colors, `assets/`, `components/` (`layout/`, `ui/`, feature), `views/`, `logic/` (or `hooks`/`composables`), and `services/` (for REST API — no direct `fetch`/`axios` inside `components/` or `views/`).
 
 # Report to PM (max 6 lines, concise, no code blocks)
 
